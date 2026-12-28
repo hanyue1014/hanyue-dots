@@ -33,9 +33,9 @@ This shallow clones the repo and sparse-checkouts only `dot-setup.sh` (important
 git clone --depth 1 --no-checkout --filter=blob:none https://github.com/hanyue1014/hanyue-dots.git
 cd hanyue-dots
 
-# 2. Pull down just the setup script so you can execute it
+# 2. By default, this pulls all root level files down
 # IMPORTANT: this also marks the repo as sparse-checkout and the setup script relies on this to determine whether to manage the sparse-checkout directories or do nothing in the future when you decide to stow a new config or unstow one
-git sparse-checkout set dot-setup.sh
+git sparse-checkout set
 git checkout main
 ```
 
@@ -70,7 +70,7 @@ This script will act as a hook that runs everytime a package is unstow-ed with t
 
 # Shells
 
-I try to make my shells feel as close to each other as possible, so you would see the same prompt, aliases and path loading mechanisms across bash, zsh and fish, and I don't tune them too much other than the prompts, I pretty much use them out of the box
+Have decided to deprecate all other shells than bash, just staying with the defaults now
 
 ## Path Loading
 
@@ -78,7 +78,7 @@ When the shell starts, it looks for `~/.pathrc` and attempts to load the list of
 
 ## Aliases
 
-Currently I only have 3:
+Currently I only have 3 (the other 2 is just to let ls and grep get color):
 
 ```sh
 alias l     ls

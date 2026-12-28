@@ -78,7 +78,8 @@ if [ "$1" = "-D" ]; then
         if [ ${#new_dirs[@]} -gt 0 ]; then
             git sparse-checkout set "${new_dirs[@]}"
         else
-            git sparse-checkout disable
+            # Don't use disable since it disables sparse-checkout at all, we still want it there
+            git sparse-checkout set
         fi
     fi
 
